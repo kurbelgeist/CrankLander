@@ -174,8 +174,8 @@ def compile_levels(levels: list[dict]) -> str:
 def main() -> int:
     try:
         files = sorted(LEVEL_DIR.glob("*.txt"))
-        if len(files) != 12:
-            raise LevelError(f"expected 12 level files, found {len(files)}")
+        if len(files) != 16:
+            raise LevelError(f"expected 16 level files, found {len(files)}")
         levels = [parse(path) for path in files]
         ids = [level["id"] for level in levels]
         if len(ids) != len(set(ids)):

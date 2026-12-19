@@ -3,8 +3,8 @@
 A crank-powered lunar landing game for [Playdate](https://play.date). Turn the
 crank to rotate your tiny craft, hold A to fire the engine, and bring every
 footpad down inside the lights without spending the fuel you need to get there.
-Twelve hand-authored descents, from the wide calm of First Light to a final
-narrow shelf in Aitken Basin.
+Sixteen hand-authored descents in two tours, from the wide calm of First Light to
+the last lit shelf on Peary's rim. Every medal threshold is proven reachable by a replayed route.
 
 **[Get it on itch.io →](https://geistpro.itch.io/cranklander)**
 

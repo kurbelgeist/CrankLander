@@ -259,4 +259,68 @@ for index = 1, #LEVEL_ORDER do
     print(string.format("%02d %-18s %s", index, level.name, details))
 end
 
+-- Medal reachability (v1.1, after a player rightly reported that gold looked
+-- impossible): every mission's best measured route (tests/medal_routes.lua,
+-- found by search) is replayed and must still earn gold; silver sits 12
+-- below gold. A physics or level change that puts gold out of reach fails here.
+dofile("tests/medal_routes.lua")
+local function clampv(v, a, b) return math.max(a, math.min(b, v)) end
+local function frugal(level, p)
+	local craft = new_lander(level)
+	local padx = (level.pad[1] + level.pad[2]) / 2
+	local landing_y = level.pad[3] - LANDER_FOOT_Y + 1.5
+	local pulse = 0
+	local rate = DPAD_ROTATE_RATE * DT * (4 / 3) * p.rot
+	for frame = 1, REFRESH_RATE * 40 do
+		local dx = padx - craft.x
+		local alt = landing_y - craft.y
+		-- time left to fall if we coast: rough
+		local tfall = math.max(0.6, (-craft.vy + math.sqrt(math.max(0, craft.vy ^ 2 + 2 * level.gravity * math.max(alt, 1)))) / level.gravity)
+		local want_vx = clampv(dx / (tfall * p.lead), -p.vmax, p.vmax)
+		local err = want_vx - craft.vx
+		local target = 0
+		local thrust = false
+		local pad_room = (level.pad[2] - level.pad[1]) / 2 - LANDER_FOOT_X - 1
+		-- braking need: decel to v0 over the remaining altitude
+		local a_net = THRUST_ACCEL - level.gravity
+		local need = (craft.vy ^ 2 - p.v0 ^ 2) / (2 * math.max(alt - p.margin, 0.5))
+		local braking = craft.vy > p.v0 and need >= a_net * p.brake
+		-- terrain clearance: keep above cruise floor while far away
+		local low = math.abs(dx) > p.near and craft.y > p.floor
+		if braking or low then
+			target = 0
+			if math.abs(err) > 3 and alt > 30 then target = clampv(math.deg(math.asin(clampv(err * p.kx / THRUST_ACCEL, -0.6, 0.6))), -p.tilt, p.tilt) end
+			thrust = true
+		elseif math.abs(err) > p.dead and alt > p.hmin then
+			target = clampv(err > 0 and p.tilt or -p.tilt, -p.tilt, p.tilt)
+			local e = normalized_angle(target - craft.angle)
+			thrust = math.abs(e) < 6
+		else
+			target = 0
+		end
+		if alt < 30 then target = 0 end
+		local e = normalized_angle(target - craft.angle)
+		local input = { rotation_delta = clampv(e, -rate, rate), thrust = thrust }
+		local ev = Physics.step(craft, level, input)
+		if ev.status == "landed" then return ev end
+		if ev.status == "crashed" then return nil end
+	end
+	return nil
+end
+
+for index = 1, #LEVEL_ORDER do
+    local level = Levels.by_index(index)
+    local route = MEDAL_ROUTES[index]
+    assert(route, string.format("mission %02d has no medal route", index))
+    local event
+    if route.kind == "traj" then event = attempt_trajectory(level, route.p)
+    else event = frugal(level, route.p) end
+    assert(event and event.status == "landed",
+        string.format("mission %02d: the medal route no longer lands", index))
+    assert(event.medal == "gold", string.format("mission %02d: best route scores %d, gold needs %d",
+        index, event.score, level.gold))
+    assert(level.gold - level.silver == 12, string.format("mission %02d: silver should sit 12 below gold", index))
+    print(string.format("%02d %-18s gold %d reachable (route %d), silver %d", index, level.name, level.gold, event.score, level.silver))
+end
+
 print("campaign playability tests passed")

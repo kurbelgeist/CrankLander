@@ -18,14 +18,14 @@ end
 local function box_text(text, x, y, width, selected)
     if selected then
         gfx.setColor(gfx.kColorWhite)
-        gfx.fillRoundRect(x, y, width, 43, 3)
+        gfx.fillRoundRect(x, y, width, 33, 3)
         gfx.setImageDrawMode(gfx.kDrawModeFillBlack)
     else
         gfx.setColor(gfx.kColorWhite)
-        gfx.drawRoundRect(x, y, width, 43, 3)
+        gfx.drawRoundRect(x, y, width, 33, 3)
         gfx.setImageDrawMode(gfx.kDrawModeFillWhite)
     end
-    gfx.drawText(text, x + 6, y + 5)
+    gfx.drawText(text, x + 6, y + 8)
 end
 
 local function begin_screen(label)
@@ -60,18 +60,16 @@ function Screens.draw_select(game)
     for index = 1, #LEVEL_ORDER do
         local col = (index - 1) % 4
         local row = (index - 1) // 4
-        local x, y = 10 + col * 97, 35 + row * 52
+        local x, y = 10 + col * 97, 32 + row * 38
         local level = Levels.by_index(index)
         local unlocked = game.progress:is_unlocked(index)
         local record = game.progress:record(level.id)
         local medal = record and record.bestMedal or "none"
-        local label = string.format("%02d     %s", index, MEDAL_LETTER[medal])
+        local label = unlocked and string.format("%02d %s %03d", index, MEDAL_LETTER[medal], record and record.bestScore or 0)
+            or string.format("%02d", index)
         box_text(label, x, y, 88, game.selected == index)
         if not unlocked then
-            gfx.drawLine(x + 8, y + 35, x + 80, y + 8)
-        else
-            local record_score = record and record.bestScore or 0
-            gfx.drawText(string.format("%03d", record_score), x + 6, y + 22)
+            gfx.drawLine(x + 34, y + 26, x + 80, y + 7)
         end
         gfx.setImageDrawMode(gfx.kDrawModeFillWhite)
     end
@@ -84,7 +82,7 @@ function Screens.draw_select(game)
 end
 
 function Screens.draw_brief(game)
-    begin_screen(string.format("MISSION %02d / 12", game.level.index))
+    begin_screen(string.format("MISSION %02d / %d", game.level.index, #LEVEL_ORDER))
     centered(game.level.name, 47)
     centered(game.level.brief, 74)
     gfx.drawLine(45, 101, 355, 101)
@@ -104,7 +102,7 @@ end
 
 function Screens.draw_landed(game)
     local result = game.result
-    begin_screen(string.format("MISSION %02d / 12", game.level.index))
+    begin_screen(string.format("MISSION %02d / %d", game.level.index, #LEVEL_ORDER))
     centered("TOUCHDOWN", 49)
     centered("MISSION CONTROL HAS YOUR SIGNAL", 76)
     gfx.drawLine(45, 101, 355, 101)
@@ -112,12 +110,12 @@ function Screens.draw_landed(game)
     stat("MEDAL", MEDAL_WORD[result.medal] or "NONE", 200)
     stat("FUEL", string.format("%.1f", result.fuel), 318)
     centered(result.is_best and "NEW PERSONAL BEST" or "DESCENT RECORDED", 176)
-    footer(game.level.index < 12 and "A  NEXT" or "A  COMPLETE", "B  RETRY")
+    footer(game.level.index < #LEVEL_ORDER and "A  NEXT" or "A  COMPLETE", "B  RETRY")
     gfx.setImageDrawMode(gfx.kDrawModeCopy)
 end
 
 function Screens.draw_crashed(game)
-    begin_screen(string.format("MISSION %02d / 12", game.level.index))
+    begin_screen(string.format("MISSION %02d / %d", game.level.index, #LEVEL_ORDER))
     centered("SIGNAL LOST", 49)
     local reason = game.result.reason == "hardLanding" and "IMPACT OUTSIDE SAFE ENVELOPE"
         or (game.result.reason == "lost" and "LANDER LEFT THE FLIGHT CORRIDOR"

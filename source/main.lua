@@ -35,6 +35,9 @@ pd.gameWillPause = silence
 pd.deviceWillSleep = silence
 pd.gameWillTerminate = silence
 
+-- cranking inside the system menu must not turn the lander on resume
+function pd.gameWillResume() pd.getCrankChange() end
+
 function pd.keyPressed(key)
     game:debug_key(key)
 end

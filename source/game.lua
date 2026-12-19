@@ -58,6 +58,7 @@ function Game:_enter_select()
     self.selected = clamp(self.selected or self.progress.data.unlockedMission,
         1, self.progress.data.unlockedMission)
     self.select_crank = 0
+    pd.getCrankChange()
 end
 
 function Game:_load_level(index)
@@ -79,6 +80,7 @@ function Game:_begin_level()
     self.radio_t = 100
     self.state = STATE_PLAYING
     self.wait_for_a_release = true
+    pd.getCrankChange() -- turning on the brief must not spin the lander on frame one
     Sfx.play("radio")
 end
 
@@ -308,6 +310,10 @@ function Game:update()
     self.frame += 1
     self.blink_visible = (self.frame % 50) < 36
     self:_debug_showcase()
+
+    -- the crank is only read in select and flight; drain it everywhere else so
+    -- a turn on a card never lands on the next screen
+    if self.state ~= STATE_SELECT and self.state ~= STATE_PLAYING then pd.getCrankChange() end
 
     if self.state == STATE_TITLE then
         local t = self.frame * 0.02

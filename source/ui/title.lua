@@ -33,7 +33,7 @@ function Title.draw(game)
 
     gfx.setImageDrawMode(gfx.kDrawModeFillWhite)
     logo(ART.logo, 24, 2)
-    centered("TWELVE DESCENTS", 56)
+    centered("SIXTEEN DESCENTS", 56)
     centered("ONE WAY HOME", 74)
     centered("CRANK TO TURN   /   A TO THRUST", 94)
     if game.blink_visible then centered("PRESS A", 220) end
@@ -46,7 +46,7 @@ function Title.draw_complete(game)
     Art.draw_stars(game.title_stars, game.frame)
     Art.draw_earth({ 200, 70, 33 })
     gfx.setImageDrawMode(gfx.kDrawModeFillWhite)
-    centered("TRANSMISSION 12/12", 8)
+    centered(string.format("TRANSMISSION %d/%d", #LEVEL_ORDER, #LEVEL_ORDER), 8)
     logo(ART.touchdown, 116, 3)
     centered("THE QUIET IS DIFFERENT NOW.", 178)
     if game.blink_visible then centered("A  RETURN TO MISSIONS", 214) end
