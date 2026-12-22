@@ -37,6 +37,7 @@ pd.gameWillTerminate = silence
 
 -- cranking inside the system menu must not turn the lander on resume
 function pd.gameWillResume() pd.getCrankChange() end
+pd.deviceDidUnlock = pd.gameWillResume   -- unlocking does not go through resume
 
 function pd.keyPressed(key)
     game:debug_key(key)

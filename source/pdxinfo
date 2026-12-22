@@ -2,7 +2,7 @@ name=CrankLander
 author=Kai Kunze
 description=Crank the lander. Feather the engine. Touch down softly.
 bundleID=de.kaikunze.cranklander
-version=1.1.0
-buildNumber=3
+version=1.1.1
+buildNumber=4
 imagePath=images/
 
