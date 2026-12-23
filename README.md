@@ -6,7 +6,7 @@ footpad down inside the lights without spending the fuel you need to get there.
 Sixteen hand-authored descents in two tours, from the wide calm of First Light to
 the last lit shelf on Peary's rim. Every medal threshold is proven reachable by a replayed route.
 
-**[Get it on itch.io →](https://geistpro.itch.io/cranklander)**
+**[Get it on itch.io →](https://kurbelgeist.itch.io/cranklander)**
 
 ## Controls
 
