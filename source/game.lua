@@ -48,7 +48,7 @@ function Game:_install_menu()
     end)
     menu:addMenuItem("Erase progress", function()
         Sfx.engine(false)
-        self.state_before_reset = self.state
+        if self.state ~= STATE_RESET_CONFIRM then self.state_before_reset = self.state end
         self.state = STATE_RESET_CONFIRM
     end)
 end
