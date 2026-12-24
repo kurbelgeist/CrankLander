@@ -1,18 +1,18 @@
 # CrankLander
 
-A crank-powered lunar landing game for [Playdate](https://play.date). Turn the
-crank to rotate your tiny craft, hold A to fire the engine, and bring every
+A lunar landing game for [Playdate](https://play.date). Turn the
+crank to rotate the lander, hold A to fire the engine, and bring every
 footpad down inside the lights without spending the fuel you need to get there.
-Sixteen hand-authored descents in two tours, from the wide calm of First Light to
-the last lit shelf on Peary's rim. Every medal threshold is proven reachable by a replayed route.
+Sixteen hand-authored descents in two tours, from First Light to Peary's
+rim. A replayed route proves that every medal can be reached.
 
-**[Get it on itch.io →](https://kurbelgeist.itch.io/cranklander)**
+**[Get it on itch.io](https://kurbelgeist.itch.io/cranklander)**
 
 ## Controls
 
 | Input | Action |
 | --- | --- |
-| Crank | Rotate the lander — one-to-one, no gearing |
+| Crank | Rotate the lander, one to one |
 | D-pad Left/Right | Rotate (alternative, 90°/s) |
 | A | Fire the engine / confirm |
 | B | Retry / go back on menus |
@@ -56,17 +56,16 @@ edited by hand.
   substeps per frame, swept segment-crossing collision against eight points on
   the hull, and a speed ceiling that exists purely to prevent tunneling. The
   same file is loaded unmodified by the stock-Lua tests.
-- **The safe envelope is visible, not hidden.** Horizontal speed, vertical
+- **You can always see whether a landing is safe.** Horizontal speed, vertical
   speed and attitude sit in the telemetry strip all flight, each with an
   over-limit marker, so a crash is always something you could see coming.
 
 ## Credits
 
-An original game by Kai Kunze, made as an homage to the long lineage of lunar
-landing games — from Jim Storer's 1969 mainframe simulation to Atari's vector
-arcade cabinet *Lunar Lander* (Atari, 1979). Where the cabinet gave you a
-throttle lever, the crank gives you continuous one-to-one control of which way
-the ship is pointing. All code, levels, sound and artwork are original.
+An original game by Kai Kunze, made as an homage to the lunar landing
+games, from Jim Storer's 1969 mainframe simulation to Atari's vector
+arcade cabinet *Lunar Lander* (Atari, 1979). The cabinet gave you a throttle
+lever; here the crank controls which way the ship points. All code, levels, sound and artwork are original.
 
 ## License
 
