@@ -276,6 +276,8 @@ end
 function Game:_update_reset_confirm()
     if pd.buttonJustPressed(pd.kButtonA) then
         self.progress:clear()
+        -- the mission flown before is locked again: "Restart mission" must not load it
+        self.level = nil
         self.selected = 1
         self:_enter_select()
         Sfx.play("radio")
